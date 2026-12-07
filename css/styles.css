@@ -1,0 +1,217 @@
+/* =====================================================
+   COLORES (regla 60-30-10)  -> usa Buscar y Reemplazar en VS Code
+   60% dominante : #FFFFFF  (fondo)
+   30% secundario: #F1ECF8 (secciones/tarjetas)  y  #2B1B3D (header/footer/texto)
+   10% acento    : #7030A0 (botones y detalles)
+   ===================================================== */
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;   /* una sola familia tipográfica */
+  font-size: 16px;                  /* escala: cuerpo 16 / h3 20 / h2 26 / h1 32 */
+  line-height: 1.5;
+  color: #2B1B3D;
+  background-color: #FFFFFF;
+}
+
+h1 { font-size: 32px; margin: 0 0 16px 0; }
+h2 { font-size: 26px; margin: 0 0 16px 0; }
+h3 { font-size: 20px; margin: 0 0 8px 0; }
+p  { margin: 0 0 16px 0; }
+
+a { color: #7030A0; }
+a:hover { color: #2B1B3D; text-decoration: none; }
+
+[hidden] { display: none !important; }
+
+/* Foco visible para usar con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #7030A0;
+  outline-offset: 4px;
+}
+
+/* Enlace "saltar al contenido" */
+.saltar {
+  position: absolute;
+  left: -999px;
+}
+.saltar:focus { left: 8px; top: 8px; background-color: #FFFFFF; padding: 8px; }
+
+/* ---------- Header y menú (versión móvil primero) ---------- */
+header {
+  background-color: #2B1B3D;
+  color: #FFFFFF;
+}
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+.logo {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+#btn-menu {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  font-size: 16px;
+  color: #FFFFFF;
+  background-color: transparent;
+  border: 2px solid #FFFFFF;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#menu { display: none; }            /* oculto en móvil */
+#menu.abierto { display: block; }   /* JavaScript agrega esta clase */
+#menu ul { list-style: none; margin: 0; padding: 0 20px 12px 20px; }
+#menu li a {
+  display: block;
+  padding: 12px 0;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-top: 1px solid #5A4670;
+}
+#menu li a:hover { text-decoration: underline; }
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.seccion-color {
+  max-width: none;
+  background-color: #F1ECF8;
+}
+.seccion-color form { max-width: 600px; margin: 0 auto; }
+.seccion-color h2 { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;           /* móvil: en columna */
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-imagen {
+  min-height: 220px;
+  margin-top: 24px;
+  background-color: #F1ECF8;        /* CAMBIAR por tu imagen */
+  border-radius: 12px;
+}
+
+/* ---------- Botones ---------- */
+.boton,
+.boton-secundario {
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.boton {
+  color: #FFFFFF;
+  background-color: #7030A0;        /* acento: solo botones principales */
+  border: 2px solid #7030A0;
+}
+.boton:hover { color: #FFFFFF; background-color: #2B1B3D; border-color: #2B1B3D; }
+.boton-secundario {
+  color: #2B1B3D;
+  background-color: #FFFFFF;
+  border: 2px solid #2B1B3D;
+}
+
+/* ---------- Tarjetas (flexbox con wrap) ---------- */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+.tarjeta {
+  flex: 1 1 260px;
+  margin: 8px;
+  padding: 20px;
+  background-color: #F1ECF8;
+  border: 1px solid #CBB8E0;
+  border-radius: 12px;
+}
+
+/* ---------- Formulario ---------- */
+fieldset {
+  margin: 0 0 16px 0;
+  padding: 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBB8E0;
+  border-radius: 12px;
+}
+legend { font-weight: bold; padding: 0 8px; }
+label { display: block; margin: 12px 0 4px 0; }
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 2px solid #2B1B3D;
+  border-radius: 8px;
+}
+input[type="radio"] { margin-right: 8px; width: 20px; height: 20px; }
+.error { color: #B00020; font-weight: bold; margin: 4px 0 0 0; }
+input[aria-invalid="true"] { border-color: #B00020; }
+.botones { display: flex; flex-wrap: wrap; }
+.botones button { margin: 0 12px 12px 0; }
+#estado { font-weight: bold; }
+#resumen { padding-left: 20px; }
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  color: #FFFFFF;
+  background-color: #2B1B3D;
+}
+footer p { margin: 0; }
+
+/* =====================================================
+   RESPONSIVE (media queries)
+   Móvil  : menos de 768px (estilos de arriba)
+   Tablet : 768px a 1023px
+   Desktop: 1024px o más
+   ===================================================== */
+
+/* Tablet */
+@media (min-width: 768px) {
+  h1 { font-size: 40px; }
+  h2 { font-size: 30px; }
+
+  .hero { flex-direction: row; align-items: center; }
+  .hero-texto { flex: 1; padding-right: 32px; }
+  .hero-imagen { flex: 1; min-height: 300px; margin-top: 0; }
+}
+
+/* Desktop: menú horizontal */
+@media (min-width: 1024px) {
+  h1 { font-size: 48px; }
+
+  #btn-menu { display: none; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+  #menu { display: block; }
+  #menu ul { display: flex; padding: 0; }
+  #menu li a { padding: 12px 16px; border-top: none; }
+  .hero-imagen { min-height: 380px; }
+}
