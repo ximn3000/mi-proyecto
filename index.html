@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Viewport: necesario para que se vea bien en móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CAMBIAR: título y descripción de tu proyecto -->
+  <title>NOMBRE DEL PROYECTO</title>
+  <meta name="description" content="Descripción breve del proyecto.">
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- JavaScript: defer = se ejecuta cuando el HTML ya cargó -->
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <!-- ================= HEADER + MENÚ =================
+       CAMBIAR: los enlaces del menú deben ser los mismos de tu
+       Arquitectura de Información (Fase 1) y de tu Figma. -->
+  <header>
+    <div class="barra">
+      <a class="logo" href="#inicio">NOMBRE</a>
+      <button type="button" id="btn-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    </div>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#producto">Producto</a></li>
+        <li><a href="#flujo">Reservar</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="principal">
+
+    <!-- ================= SECCIÓN 1: INICIO (HERO) ================= -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Título principal de tu propuesta</h1>
+        <p>Una frase que explique qué problema resuelve tu solución y para quién.</p>
+        <a class="boton" href="#flujo">Llamado a la acción</a>
+      </div>
+      <!-- CAMBIAR: reemplazar por <img src="./assets/imagen.jpg" alt="Descripción de la imagen"> -->
+      <div class="hero-imagen" role="img" aria-label="Imagen representativa del proyecto"></div>
+    </section>
+
+    <!-- ================= SECCIÓN 2: PRODUCTO / SERVICIOS ================= -->
+    <section id="producto" class="seccion">
+      <h2>Lo que ofrecemos</h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <h3>Opción A</h3>
+          <p>Descripción breve de esta opción.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Opción B</h3>
+          <p>Descripción breve de esta opción.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Opción C</h3>
+          <p>Descripción breve de esta opción.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 3: FLUJO PRINCIPAL (JavaScript) =================
+         CAMBIAR: este flujo de 3 pasos debe ser el flujo de tu
+         Customer Journey Map: elegir -> datos -> confirmar. -->
+    <section id="flujo" class="seccion seccion-color">
+      <h2>Completa tu solicitud</h2>
+      <form id="formulario" novalidate>
+        <p id="indicador">Paso 1 de 3</p>
+
+        <fieldset id="paso-1">
+          <legend>Paso 1: elige una opción</legend>
+          <label><input type="radio" name="opcion" value="Opción A"> Opción A</label>
+          <label><input type="radio" name="opcion" value="Opción B"> Opción B</label>
+          <label><input type="radio" name="opcion" value="Opción C"> Opción C</label>
+          <p id="error-opcion" class="error"></p>
+        </fieldset>
+
+        <fieldset id="paso-2" hidden>
+          <legend>Paso 2: ingresa tus datos</legend>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
+          <p id="error-nombre" class="error"></p>
+
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="email" aria-describedby="error-correo">
+          <p id="error-correo" class="error"></p>
+        </fieldset>
+
+        <fieldset id="paso-3" hidden>
+          <legend>Paso 3: revisa y confirma</legend>
+          <ul id="resumen"></ul>
+        </fieldset>
+
+        <div class="botones">
+          <button type="button" id="btn-atras" class="boton-secundario" hidden>Atrás</button>
+          <button type="submit" id="btn-siguiente" class="boton">Siguiente</button>
+        </div>
+
+        <!-- Mensaje de resultado (se anuncia a tecnologías de apoyo) -->
+        <p id="estado" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ================= SECCIÓN 4: CONTACTO ================= -->
+    <section id="contacto" class="seccion">
+      <h2>Contacto</h2>
+      <p>Escríbenos a <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p>
+      <p>Más información: <a href="https://www.w3.org" target="_blank">W3C</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>NOMBRE DEL PROYECTO · Examen Final HCI for UX Design</p>
+  </footer>
+
+</body>
+</html>
